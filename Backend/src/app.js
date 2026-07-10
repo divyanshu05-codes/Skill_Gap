@@ -1,25 +1,28 @@
-const express = require("express")
-const cookieParser = require("cookie-parser")
-const cors = require("cors")
+const express = require("express");
 
-const app = express()
+const app = express();
 
-app.use(express.json())
-app.use(cookieParser())
-app.use(cors({
-    origin: "http://localhost:5173",
-    credentials: true
-}))
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 
-/* require all the routes here */
-const authRouter = require("./routes/auth.routes")
-const interviewRouter = require("./routes/interview.routes")
+// Your existing routes
+// app.use("/api/auth", authRoutes);
+// app.use("/api/resume", resumeRoutes);
 
+// Root route
+app.get("/", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Skill Gap Analyzer API is running successfully 🚀"
+    });
+});
 
-/* using all the routes here */
-app.use("/api/auth", authRouter)
-app.use("/api/interview", interviewRouter)
+// 404 handler MUST remain after all routes
+app.use((req, res) => {
+    res.status(404).json({
+        success: false,
+        message: "Route not found"
+    });
+});
 
-
-
-module.exports = app
+module.exports = app;
