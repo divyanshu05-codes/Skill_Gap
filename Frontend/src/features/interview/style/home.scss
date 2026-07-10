@@ -1,3 +1,5 @@
+@use "sass:color";
+
 // ── Variables ────────────────────────────────────────────────────────────────
 $bg-page:        #0d1117;
 $bg-card:        #161b22;
@@ -14,7 +16,7 @@ $info-bg:        #1b2a4a;
 $info-border:    #2d4a7a;
 $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-// ── Page Shell ───────────────────────────────────────────────────────────────
+// ── Page Shell ────────────────────────────────────────────────────────────────
 .home-page {
     width: 100%;
     min-height: 100vh;
@@ -54,7 +56,7 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
     }
 }
 
-// ── Main Card ─────────────────────────────────────────────────────────────────
+// ── Main Card ────────────────────────────────────────────────────────────────
 .interview-card {
     width: 100%;
     max-width: 900px;
@@ -82,7 +84,7 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
     }
 }
 
-// ── Panels ────────────────────────────────────────────────────────────────────
+// ── Panels ───────────────────────────────────────────────────────────────────
 .panel-divider {
     width: 1px;
     background-color: $border-color;
@@ -162,7 +164,7 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
     }
 }
 
-// ── Badges ────────────────────────────────────────────────────────────────────
+// ── Badges ───────────────────────────────────────────────────────────────────
 .badge {
     font-size: 0.7rem;
     font-weight: 600;
@@ -184,7 +186,7 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
     }
 }
 
-// ── Section Label ─────────────────────────────────────────────────────────────
+// ── Section Label ────────────────────────────────────────────────────────────
 .section-label {
     display: flex;
     align-items: center;
@@ -195,7 +197,7 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
     margin-bottom: 0.25rem;
 }
 
-// ── Dropzone ──────────────────────────────────────────────────────────────────
+// ── Dropzone ─────────────────────────────────────────────────────────────────
 .upload-section {
     display: flex;
     flex-direction: column;
@@ -239,7 +241,7 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
     }
 }
 
-// ── OR Divider ────────────────────────────────────────────────────────────────
+// ── OR Divider ───────────────────────────────────────────────────────────────
 .or-divider {
     display: flex;
     align-items: center;
@@ -260,14 +262,14 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
     }
 }
 
-// ── Self Description ──────────────────────────────────────────────────────────
+// ── Self Description ─────────────────────────────────────────────────────────
 .self-description {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
 }
 
-// ── Info Box ──────────────────────────────────────────────────────────────────
+// ── Info Box ─────────────────────────────────────────────────────────────────
 .info-box {
     display: flex;
     align-items: flex-start;
@@ -295,13 +297,19 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
     }
 }
 
-// ── Generate Button ───────────────────────────────────────────────────────────
+// ── Generate Button ──────────────────────────────────────────────────────────
 .generate-btn {
     display: flex;
     align-items: center;
     gap: 0.5rem;
     padding: 0.75rem 1.5rem;
-    background: linear-gradient(135deg, $accent 0%, darken($accent, 10%) 100%);
+
+    background: linear-gradient(
+        135deg,
+        $accent 0%,
+        color.adjust($accent, $lightness: -10%) 100%
+    );
+
     color: #fff;
     font-size: 0.9rem;
     font-weight: 600;
@@ -320,19 +328,20 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
     }
 }
 
-.recent-reports{
+// ── Recent Reports ───────────────────────────────────────────────────────────
+.recent-reports {
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
     width: 100%;
     max-width: 900px;
 
-    .reports-list{
+    .reports-list {
         display: flex;
         gap: 0.75rem;
         flex-wrap: wrap;
 
-        .report-item{
+        .report-item {
             background-color: $bg-card;
             border: 1px solid $border-color;
             border-radius: 0.5rem;
@@ -354,8 +363,7 @@ $font-stack:     system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Robot
     }
 }
 
-
-// ── Page Footer ───────────────────────────────────────────────────────────────
+// ── Page Footer ──────────────────────────────────────────────────────────────
 .page-footer {
     display: flex;
     gap: 1.5rem;
